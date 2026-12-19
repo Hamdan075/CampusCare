@@ -5,7 +5,6 @@ CampusCare is a small web application where students report problems with univer
 - **Author:** Muhammad Hamdan Aslam (FA23-BSE-099), solo project
 - **Instructor:** Mr. Bilal Shabbir Qaisar
 - **Developed:** 16, 17 and 18 December 2026 (three days). Published to GitHub on 19 December 2026.
-- **Development note:** The code was written with AI assistance. The author presents the project, explains its design and code, and is responsible for the project management report.
 
 ## What it does
 
