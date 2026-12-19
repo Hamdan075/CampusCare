@@ -1,4 +1,5 @@
-# CampusCare — Campus Complaint and Maintenance Management System
+# CampusCare 
+Campus Complaint and Maintenance Management System
 
 CampusCare is a small web application where students report problems with university facilities and an administrator reviews them, updates their status and prints a summary. It was built as the final-term project for **CSE-494 Software Project Management** (BSE, Semester 7, Fall 2026) at **COMSATS University Islamabad, Sahiwal Campus**.
 
