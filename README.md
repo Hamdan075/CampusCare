@@ -5,7 +5,7 @@ CampusCare is a small web application where students report problems with univer
 
 - **Author:** Muhammad Hamdan Aslam (FA23-BSE-099), solo project
 - **Instructor:** Mr. Bilal Shabbir Qaisar
-- **Developed:** 16, 17 and 18 December 2026 (three days). Published to GitHub on 19 December 2026.
+- **Three-day project plan:** 16–18 December 2026. Published on 19 December. Follow-up checks completed on 21 December.
 
 ## What it does
 
@@ -18,9 +18,9 @@ CampusCare is a small web application where students report problems with univer
 Supporting functions: first-run administrator setup, student registration and sign-in.
 Two extra features: a status filter on the complaint list, and a Print summary button.
 
-## Project limits followed
+## Project scope
 
-Three days, three modules, one database type (MariaDB/MySQL), two roles (student, admin), two tables (`users`, `complaints`), no AI features, no external APIs, no payment gateway and no cloud service. The application runs locally and accepts only local requests.
+Three modules, one database type (MariaDB/MySQL), two roles (student, admin), two tables (`users`, `complaints`), no AI features, no external APIs, no payment gateway and no cloud service. The application runs locally and accepts only local requests.
 
 ## Technology
 
@@ -28,7 +28,7 @@ PHP 8.2 (PDO MySQL, mbstring), MariaDB, HTML, CSS and JavaScript, run on XAMPP. 
 
 ## Run it locally (XAMPP)
 
-1. Extract the `campuscare` folder into `C:\xampp\htdocs` so that `C:\xampp\htdocs\campuscare\index.php` exists.
+1. Download and extract the repository ZIP. Rename the extracted folder `campuscare` and place it in `C:\xampp\htdocs` so that `C:\xampp\htdocs\campuscare\index.php` exists.
 2. Start **Apache** and **MySQL** in the XAMPP Control Panel. Use PHP 8.2 with `pdo_mysql` and `mbstring` enabled.
 3. Open `http://localhost/campuscare/`. If Apache uses another port, add it after `localhost`.
 4. Create the first administrator with a name, email and password. There is no preconfigured password.
@@ -38,14 +38,29 @@ The app creates the database `cui_campuscare` and its two tables automatically. 
 
 ## Database files
 
-| File | Contents |
-| --- | --- |
-| `database/schema.sql` | Empty database: the `users` and `complaints` tables. |
-| `database/campuscare_sample_export.sql` | Export of a sample database with synthetic data: 3 demo accounts and 5 complaints (1 Pending, 1 In Progress, 3 Resolved). |
+**For a working login**, follow the XAMPP setup above. CampusCare creates its own tables. You can also use [schema.sql](database/schema.sql) to create the empty database manually before opening the app.
 
-To load the sample data, import `campuscare_sample_export.sql` in phpMyAdmin (Import tab). The demo accounts are `admin@campuscare.local`, `demo.student@campuscare.local` and `second.student@campuscare.local`, all with the password `Demo@12345`. They are for local demonstration only. Importing the sample skips the first-run administrator setup because an admin already exists.
+**For a restore test**, use [campuscare_sample_export.sql](database/campuscare_sample_export.sql). It contains two synthetic users (one administrator and one student) and 100 complaints. Both password fields are set to `DISABLED`, so neither account can sign in. Importing this file into the application database would also prevent first-run administrator setup.
 
-To back up real records, select `cui_campuscare` in phpMyAdmin and choose Export, Quick, SQL. Keep that file private, because it contains user details and password hashes.
+### Verify the sample in phpMyAdmin
+
+1. Create a separate, empty database named `campuscare_restore_test`. Keep `cui_campuscare` unchanged.
+2. Select the new database, choose **Import**, and upload `database/campuscare_sample_export.sql`. The export creates both tables, so skip the schema import here.
+3. Open the **SQL** tab in the test database and run these queries.
+
+```sql
+SELECT COUNT(*) AS users_restored FROM users;
+SELECT COUNT(*) AS complaints_restored FROM complaints;
+SELECT status, COUNT(*) AS complaints FROM complaints GROUP BY status;
+```
+
+Expect **2 users** and **100 complaints** distributed as follows.
+
+| Pending | In Progress | Resolved |
+| ---: | ---: | ---: |
+| 34 | 33 | 33 |
+
+To back up your own application data, select `cui_campuscare` in phpMyAdmin and choose **Export → Quick → SQL**. Keep that export private because it contains user details and password hashes.
 
 ## Check it manually
 
